@@ -1,0 +1,75 @@
+/* Agenda Serena — estilos. Formal, dinámico pero no infantil.
+   Animaciones suaves al presionar: escala pequeña + sombra. Respetan prefers-reduced-motion. */
+:root{
+  --cielo:#eaf4fb; --azul:#7fb3d5; --azul-fuerte:#4a8fb5; --texto:#2b3a45;
+  --blanco:#fff; --verde:#4caf7d; --rojo:#d66; --ambar:#e8a13c; --gris:#8a9aa5;
+  --sombra:0 6px 20px rgba(74,143,181,.18); --radio:16px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--texto);
+  background:linear-gradient(180deg,#d6ecf8 0%,var(--cielo) 45%,#fff 100%);min-height:100vh}
+/* Temas preestablecidos (Ajustes) */
+body[data-tema="bosque"]{--cielo:#e6f2e8;--azul:#7fb98a;--azul-fuerte:#4a8a5f}
+body[data-tema="atardecer"]{--cielo:#fdeee0;--azul:#e0a878;--azul-fuerte:#c07a3e}
+body[data-tema="lila"]{--cielo:#efe9f7;--azul:#a78fd0;--azul-fuerte:#7d63b0}
+.phone{max-width:430px;margin:0 auto;min-height:100vh;background:transparent;position:relative;padding-bottom:86px}
+.cielo{position:relative;height:120px;overflow:hidden;border-radius:0 0 24px 24px;
+  background:linear-gradient(180deg,#bfe0f2,#eaf4fb)}
+.nube{position:absolute;background:#fff;border-radius:999px;opacity:.9;animation:flotar 26s linear infinite}
+.nube::before,.nube::after{content:"";position:absolute;background:#fff;border-radius:50%}
+.nube.n1{width:90px;height:28px;top:26px;left:-100px}
+.nube.n1::before{width:44px;height:44px;top:-20px;left:14px}
+.nube.n2{width:70px;height:24px;top:58px;left:-80px;animation-duration:34s;animation-delay:-12s}
+.nube.n2::before{width:36px;height:36px;top:-16px;left:10px}
+.sol{position:absolute;right:22px;top:16px;font-size:34px}
+@keyframes flotar{from{transform:translateX(0)}to{transform:translateX(560px)}}
+header{padding:14px 18px 0;text-align:center}
+header h1{margin:2px 0 0;font-size:26px;color:#2f5d78}
+header p{margin:0;color:#5b7280}
+.card{background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px;margin:14px}
+.card h2{margin:0 0 8px;font-size:17px}
+.card h3{margin:12px 0 6px;font-size:15px}
+.muted{color:#6b7d88;font-size:13px}
+button,.btn{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-size:15px;
+  background:var(--azul-fuerte);color:#fff;transition:transform .12s ease, box-shadow .12s ease, background .12s ease}
+button:hover{filter:brightness(1.06)}
+button:active,.btn:active{transform:scale(.96)} /* presión suave al tocar */
+button.sec{background:#eef4f8;color:#2f5d78}
+button.verde{background:var(--verde)}
+button.ambar{background:var(--ambar)}
+button.peligro{background:#c65b5b}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cfdde6;border-radius:10px;font-size:15px;margin:6px 0;background:#fff}
+label{font-size:13px;color:#5b7280}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1;min-width:120px}
+.oculto{display:none!important}
+.dia-verde{background:#dff2e6}.dia-rojo{background:#fbe3e3}
+.chip{display:inline-block;padding:5px 9px;border-radius:999px;font-size:12px;background:#eef4f8;margin:2px}
+.chip.libre{background:#dff2e6}.chip.ocupado{background:#fbe3e3}.chip.pasado{background:#eee;color:#888}
+.circulo-finanzas{width:150px;height:150px;border-radius:50%;margin:10px auto;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;color:#fff;text-align:center;cursor:pointer;border:0;
+  background:conic-gradient(var(--azul-fuerte) 0 70%,#cfe6f2 0);animation:pulso 2.6s ease-in-out infinite}
+.circulo-finanzas b{font-size:20px}
+@keyframes pulso{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.avatar{width:64px;height:64px;border-radius:50%;background:var(--azul);color:#fff;display:flex;align-items:center;
+  justify-content:center;font-size:28px;font-weight:700;margin:0 auto}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -4px 16px rgba(0,0,0,.08);
+  display:flex;justify-content:space-around;padding:8px 4px;max-width:430px;margin:0 auto;z-index:20}
+nav button{background:none;color:#6b7d88;font-size:12px;padding:6px 4px;border-radius:10px;flex:1}
+nav button.activo{color:var(--azul-fuerte);font-weight:700}
+nav button.activo .ico{animation:pop .25s ease}
+@keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.25)}100%{transform:scale(1)}}
+nav .ico{font-size:20px;display:block}
+.campana{position:relative}
+.campana.tiene-aviso::after{content:"";position:absolute;top:2px;right:8px;width:9px;height:9px;border-radius:50%;background:#e05252;animation:pulso 1.6s infinite}
+.flotante{position:fixed;right:16px;bottom:92px;width:64px;height:64px;border-radius:50%;background:var(--ambar);
+  color:#fff;font-size:26px;border:0;box-shadow:0 8px 20px rgba(0,0,0,.25);z-index:30;animation:pulso 1.8s infinite}
+.guia{position:fixed;inset:0;background:rgba(20,40,55,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.guia .caja{background:#fff;border-radius:18px 18px 0 0;padding:18px;max-width:430px;width:100%}
+.anillo{outline:4px solid var(--ambar);outline-offset:4px;border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:6px 4px;border-bottom:1px solid #eef2f4;text-align:left}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}

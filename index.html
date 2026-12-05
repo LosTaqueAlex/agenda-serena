@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda Serena</title>
+<meta name="description" content="Agenda para psicólogas: citas, sesiones, cobros y finanzas.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7fb3d5">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tema="serena">
+<div class="phone">
+  <div class="cielo" aria-hidden="true">
+    <div class="nube n1"></div><div class="nube n2"></div>
+    <div class="sol" id="solLuna">☀️</div>
+  </div>
+  <header>
+    <h1>Agenda Serena</h1>
+    <p id="saludo">Hola</p>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="pantalla-login" class="card">
+    <h2>Inicia sesión</h2>
+    <p class="muted">Primero Inicia sesión, abajo Entra con tus cuentas, y después Crea tu cuenta.</p>
+    <label>Correo</label><input id="loginCorreo" type="email" placeholder="tu@correo.com" autocomplete="email">
+    <label>Contraseña</label><input id="loginPass" type="password" placeholder="Tu contraseña" autocomplete="current-password">
+    <button id="btnEntrar" style="width:100%">Entrar</button>
+    <p id="loginError" class="muted" style="color:#c65b5b"></p>
+    <h3>Entra con tus cuentas</h3>
+    <div class="row">
+      <button class="sec" data-social="Google">G Google</button>
+      <button class="sec" data-social="Apple"> Apple</button>
+      <button class="sec" data-social="Facebook">f Facebook</button>
+      <button class="sec" data-social="Microsoft">▦ Microsoft</button>
+    </div>
+    <p class="muted">Al tocar una cuenta se conecta directo y luego va "Completa tu registro".</p>
+    <h3>Crea tu cuenta</h3>
+    <label>Correo nuevo</label><input id="regCorreo" type="email" placeholder="tu@correo.com">
+    <label>Contraseña nueva</label><input id="regPass" type="password" placeholder="Mínimo 6 caracteres">
+    <button id="btnCrear" class="sec" style="width:100%">Crear mi cuenta</button>
+    <p class="muted">Al registrarte, se guarda el inicio de sesión en este celular. La contraseña se guarda solo como hash en el backend real; en este paquete de prueba vive en localStorage de tu navegador.</p>
+  </section>
+
+  <!-- COMPLETAR REGISTRO -->
+  <section id="pantalla-registro" class="card oculto">
+    <h2>Completa tu registro</h2>
+    <label>Nombre</label><input id="regNombre" placeholder="Ej. Daniela">
+    <label>¿Cómo quieres que te digan?</label><input id="regApodo" placeholder="Ej. Dani">
+    <label>Fecha de nacimiento</label><input id="regNacimiento" type="date">
+    <label>Nombre oficial que verán tus pacientes</label><input id="regOficial" placeholder="Ej. Licenciada Nadiela">
+    <label>Especialidad</label><input id="regEspecialidad" placeholder="Ej. Psicóloga clínica">
+    <label>Cédula profesional</label><input id="regCedula" placeholder="Ej. 1234567">
+    <button id="btnCompletar" style="width:100%">Terminar y entrar</button>
+  </section>
+
+  <!-- APP -->
+  <main id="app" class="oculto">
+    <div class="card" style="display:flex;gap:12px;align-items:center">
+      <div class="avatar" id="avatarLetra">D</div>
+      <div style="flex:1">
+        <b id="nombreProfesional">Licenciada Nadiela</b><br>
+        <span class="muted" id="datosProfesional">Psicóloga clínica · Céd. 1234567</span><br>
+        <span class="muted">Enlace de reserva: <b id="enlaceReservaTexto">reserva/nadiela-8f3k2</b></span>
+      </div>
+      <button class="sec campana" id="btnCampana" title="Notificaciones">🔔</button>
+    </div>
+    <div id="avisos"></div>
+
+    <section id="vista-inicio">
+      <div class="card" id="tour-siguiente"><h2>Siguiente sesión</h2><div id="siguienteSesion">No hay sesión hoy.</div></div>
+      <div class="card" style="text-align:center">
+        <button class="circulo-finanzas" id="tour-finanzas"><span>Mis finanzas</span><b id="saldoCirculo">$0</b><span class="muted" style="color:#fff">Toca para ver</span></button>
+      </div>
+      <div class="card" id="tour-semana">
+        <h2>Tu semana de un vistazo</h2>
+        <div class="row"><button class="sec" id="semanaAntes">‹ Semana antes</button><button class="sec" id="semanaDespues">Semana después ›</button></div>
+        <p class="muted" id="semanaTexto"></p>
+        <div id="diasSemana"></div>
+        <div id="detalleDia"></div>
+      </div>
+    </section>
+
+    <section id="vista-agenda" class="oculto">
+      <div class="card"><h2>Agenda</h2>
+        <p class="muted">La semana se abre el domingo para citas del lunes al sábado. Los pacientes no pueden reservar fuera de la semana abierta. Solo tú puedes agendar cualquier día.</p>
+        <label>Fecha</label><input id="agendaFecha" type="date">
+        <div class="row">
+          <button class="verde" id="btnMarcarVerde">Día verde (doy sesión)</button>
+          <button class="peligro" id="btnMarcarRojo">Día rojo (no doy)</button>
+        </div>
+        <div id="horariosDia"></div>
+        <h3>Agendar (solo tú)</h3>
+        <label>Paciente</label><select id="citaPaciente"></select>
+        <label>Hora</label><select id="citaHora"></select>
+        <label>Precio de esta cita</label><input id="citaPrecio" type="number" value="550">
+        <button id="btnAgendar" style="width:100%">Agendar cita</button>
+        <button id="btnCancelarDia" class="peligro" style="width:100%;margin-top:8px">Cancelar el día por emergencia</button>
+        <div id="citasDia"></div>
+      </div>
+    </section>
+
+    <section id="vista-reservar" class="oculto">
+      <div class="card"><h2>Reservar — control de la psicóloga</h2>
+        <p class="muted">Este apartado es solo para cuando NO es paciente o para casos fuera de la automatización. Los pacientes normales reservan con tu enlace, sin instalar nada.</p>
+        <p><b>Tu enlace:</b> <span id="enlaceReserva2"></span></p>
+        <div class="row"><button class="sec" id="btnCopiarEnlace">Copiar enlace</button><button class="sec" id="btnCompartirWA">Compartir por WhatsApp</button></div>
+        <h3>Solicitudes de tus pacientes</h3><div id="solicitudes"></div>
+      </div>
+    </section>
+
+    <section id="vista-pacientes" class="oculto">
+      <div class="card"><h2>Pacientes activos</h2><div id="listaPacientes"></div>
+        <h3>Agregar paciente</h3>
+        <label>Nombre</label><input id="pNombre" placeholder="Nombre completo">
+        <label>Teléfono / WhatsApp</label><input id="pTel" placeholder="Ej. 55 1234 5678">
+        <label>Correo</label><input id="pCorreo" type="email">
+        <label>Fecha de nacimiento</label><input id="pNac" type="date">
+        <label>Tutor (si es menor de edad)</label><input id="pTutor" placeholder="Nombre del padre o tutor">
+        <label>Teléfono del tutor</label><input id="pTutorTel">
+        <label>Nota</label><input id="pNota" placeholder="Nota en caso necesario">
+        <label>Precio de sesión</label><input id="pPrecio" type="number" value="550">
+        <button id="btnAgregarPaciente" style="width:100%">Guardar paciente</button>
+        <p class="muted">Registro automático: cuando un paciente nuevo confirma asistencia, asiste y termina su sesión, sus datos quedan registrados solos.</p>
+      </div>
+    </section>
+
+    <section id="vista-finanzas" class="oculto">
+      <div class="card"><h2>Finanzas</h2>
+        <p>Efectivo: <b id="finEfectivo">$0</b> · Transferencia: <b id="finTransf">$0</b></p>
+        <p>Gastos: <b id="finGastos">$0</b> · Te sobra: <b id="finSobra">$0</b></p>
+        <p class="muted" id="finEquilibrio"></p>
+        <h3>Registrar gasto</h3>
+        <label>Concepto</label><input id="gConcepto" placeholder="Ej. Compra Walmart">
+        <label>Monto</label><input id="gMonto" type="number">
+        <label>Categoría</label><select id="gCategoria"><option>alimentos</option><option>renta</option><option>luz</option><option>agua</option><option>plataforma</option><option>musica</option><option>escuela</option><option>otro</option></select>
+        <label>Método</label><select id="gMetodo"><option>efectivo</option><option>tarjeta</option><option>transferencia</option></select>
+        <label>Ticket o nota de compra (texto para simular lectura)</label>
+        <textarea id="gTicket" placeholder="Pega aquí el texto del ticket o la nota de Mercado Libre, ej. WALMART TOTAL $320.50"></textarea>
+        <div class="row"><button class="sec" id="btnLeerTicket">Leer el ticket</button><button id="btnGuardarGasto">Guardar gasto</button></div>
+        <h3>Gastos fijos — alerta 5 días antes</h3>
+        <label>Concepto</label><input id="fConcepto" placeholder="Ej. Renta">
+        <label>Monto</label><input id="fMonto" type="number">
+        <label>Día de pago (1-31)</label><input id="fDia" type="number" min="1" max="31" value="5">
+        <button class="sec" id="btnGuardarFijo" style="width:100%">Guardar gasto fijo</button>
+        <div id="listaGastosFijos"></div>
+        <h3>Movimientos</h3><div id="listaMovimientos"></div>
+      </div>
+    </section>
+
+    <section id="vista-ajustes" class="oculto">
+      <div class="card"><h2>Ajustes</h2>
+        <h3>Mi identidad profesional</h3>
+        <label>Nombre oficial</label><input id="aOficial">
+        <label>Especialidad</label><input id="aEspecialidad">
+        <label>Cédula</label><input id="aCedula">
+        <label>Foto (se muestra a pacientes, sin descarga directa)</label>
+        <input id="aFoto" type="file" accept="image/*">
+        <p class="muted">La foto no tiene botón de guardar. Ninguna página puede impedir al 100% una captura de pantalla del sistema del celular.</p>
+        <h3>Costos y jornada</h3>
+        <label>Precio base de sesión</label><input id="aPrecio" type="number">
+        <label>Duración (min)</label><input id="aDuracion" type="number" value="50">
+        <label>Tolerancia (min)</label><input id="aTolerancia" type="number" value="10">
+        <h3>Recordatorios</h3>
+        <label><input type="checkbox" id="aRecAuto" style="width:auto"> Recordatorio automático a quien ya quedó mal una vez</label>
+        <label>¿Con cuánto tiempo?</label>
+        <select id="aRecMin"><option value="30">30 min antes</option><option value="60">1 hora antes</option><option value="120">2 horas antes</option><option value="1440">1 día antes</option></select>
+        <h3>Diseños preestablecidos</h3>
+        <div class="row">
+          <button class="sec" data-tema="serena">Serena</button>
+          <button class="sec" data-tema="bosque">Bosque</button>
+          <button class="sec" data-tema="atardecer">Atardecer</button>
+          <button class="sec" data-tema="lila">Lila</button>
+        </div>
+        <h3>Seguridad y enlace de reserva</h3>
+        <p class="muted">Cada psicóloga tiene su propio enlace y su propia base. Aunque 100 lo descarguen, nada se cruza.</p>
+        <div class="row"><button class="sec" id="btnRenovarCodigo">Renovar mi código</button><button class="sec" id="btnApagarEnlace">Apagar / encender enlace</button></div>
+        <p class="muted" id="estadoEnlace"></p>
+        <button id="btnCambiarPass" class="sec" style="width:100%">Cambiar mi contraseña</button>
+        <button id="btnCerrarSesion" class="peligro" style="width:100%;margin-top:8px">Cerrar sesión</button>
+        <h3>Cómo funciona tu app</h3>
+        <p class="muted">La guía señala cada icono y explica su función. También puedes repetirla cuando quieras.</p>
+        <button class="sec" id="btnRepetirGuia" style="width:100%">Repetir el recorrido</button>
+        <h3>Publicación de tu app</h3>
+        <p class="muted">Sistema, candados, enlace de reserva y guía: listos en este paquete. Dominio de Grupo MultiNegocio: en pausa (no comprado). Descarga instalable: este PWA ya se instala desde el navegador; el APK es el siguiente paso fuera de Muse.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav id="menuInferior" class="oculto">
+    <button data-vista="inicio" class="activo"><span class="ico">🏠</span>Inicio</button>
+    <button data-vista="agenda"><span class="ico">📅</span>Agenda</button>
+    <button data-vista="reservar"><span class="ico">✉️</span>Reservar</button>
+    <button data-vista="pacientes"><span class="ico">👥</span>Pacientes</button>
+    <button data-vista="finanzas"><span class="ico">💰</span>Finanzas</button>
+    <button data-vista="ajustes"><span class="ico">⚙️</span>Ajustes</button>
+  </nav>
+
+  <button id="btnFlotante" class="flotante oculto" title="Confirmar llegada">⏱️</button>
+
+  <div id="guia" class="guia oculto"><div class="caja">
+    <h2 id="guiaTitulo">Bienvenida</h2><p id="guiaTexto"></p>
+    <div class="row"><button class="sec" id="guiaAtras">Atrás</button><button id="guiaSiguiente">Siguiente</button></div>
+  </div></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
